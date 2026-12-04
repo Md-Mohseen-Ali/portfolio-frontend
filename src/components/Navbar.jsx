@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { motion as Motion } from "framer-motion"
 import { FiFileText, FiMenu, FiX } from "react-icons/fi"
 import ResumeModal from "../components/ResumeModal"
@@ -19,14 +19,32 @@ function Navbar() {
   const [openResume, setOpenResume] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const lastScrollY = useRef(0)
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 36)
+      const currentY = window.scrollY
+      const delta = currentY - lastScrollY.current
+
+      setScrolled(currentY > 36)
+
+      // Keep the navigation available near the top. Further down, hide it
+      // while scrolling down and reveal it as soon as the user scrolls up.
+      if (currentY <= 100) {
+        setHidden(false)
+      } else if (!mobileOpen && delta > 6) {
+        setHidden(true)
+      } else if (delta < -6) {
+        setHidden(false)
+      }
+
+      lastScrollY.current = currentY
+
       let current = "home"
       for (const item of navItems) {
         const section = document.getElementById(item.id)
-        if (section && window.scrollY >= section.offsetTop - 150) current = item.id
+        if (section && currentY >= section.offsetTop - 150) current = item.id
       }
       setActive(current)
     }
@@ -35,6 +53,7 @@ function Navbar() {
       if (window.innerWidth >= 1280) setMobileOpen(false)
     }
 
+    lastScrollY.current = window.scrollY
     handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
     window.addEventListener("resize", handleResize)
@@ -42,7 +61,7 @@ function Navbar() {
       window.removeEventListener("scroll", handleScroll)
       window.removeEventListener("resize", handleResize)
     }
-  }, [])
+  }, [mobileOpen])
 
   const renderNavItems = (mobile = false) =>
     navItems.map((item) => (
@@ -68,10 +87,14 @@ function Navbar() {
       <Motion.nav
         aria-label="Main navigation"
         initial={{ y: -30, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.45, ease: "easeOut" }}
+        animate={{
+          y: hidden && !mobileOpen ? "-140%" : "0%",
+          opacity: hidden && !mobileOpen ? 0 : 1,
+        }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        onFocusCapture={() => setHidden(false)}
         className={
-          "fixed inset-x-0 z-50 mx-auto w-[calc(100%-2rem)] max-w-7xl transition-all duration-300 " +
+          "fixed inset-x-0 z-50 mx-auto w-[calc(100%-2rem)] max-w-7xl " +
           (scrolled ? "top-2" : "top-3")
         }
       >
