@@ -4,185 +4,185 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 gsap.registerPlugin(ScrollTrigger)
 
+const projects = [
+  {
+    title: "E-Commerce Web Application",
+    desc: "Full-stack e-commerce application with product browsing, user login, persistent carts and order placement.",
+    tech: "Java 17 · Spring Boot · Spring Data JPA · React · PostgreSQL",
+    details:
+      "The backend is separated into controllers, services, repositories, entities and DTOs. It includes product, user, cart and order workflows with database persistence through Spring Data JPA.",
+    github: "https://github.com/Md-Mohseen-Ali/E-Commerce-Project",
+    highlight: true,
+  },
+  {
+    title: "Employee Management System",
+    desc: "Java web application for employee records, login and CRUD workflows.",
+    tech: "Java · Servlets · JSP · JDBC · Oracle · Apache Tomcat",
+    details:
+      "The repository contains Servlet controllers, DAO classes, JSP views and a JDBC connection layer for employee record operations. This project is a Servlet/JSP application, not a Spring Boot or React application.",
+    github: "https://github.com/Md-Mohseen-Ali/Employee-Management-System-",
+  },
+  {
+    title: "Library Management System",
+    desc: "Java web application for maintaining and searching book records.",
+    tech: "Java · Servlets · JSP · JDBC · Oracle",
+    details:
+      "The documented features include adding books, viewing all books, searching by book code and deleting books. The repository uses Java, JDBC and Servlet/JSP components.",
+    github: "https://github.com/Md-Mohseen-Ali/Library-management-system",
+  },
+]
+
 function Projects() {
-  const projectRef = useRef()
+  const projectRef = useRef(null)
+  const dialogRef = useRef(null)
   const [selectedProject, setSelectedProject] = useState(null)
-  const [showComingSoon, setShowComingSoon] = useState(false)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const context = gsap.context(() => {
       gsap.fromTo(
         ".project-card",
-        { opacity: 0, y: 100 },
+        { opacity: 0, y: 45 },
         {
           opacity: 1,
           y: 0,
-          stagger: 0.2,
-          duration: 1,
+          stagger: 0.15,
+          duration: 0.7,
           ease: "power3.out",
           scrollTrigger: {
             trigger: projectRef.current,
             start: "top 85%",
-            toggleActions: "play reverse play reverse",
+            toggleActions: "play none none reverse",
           },
         }
       )
     }, projectRef)
 
-    return () => ctx.revert()
+    return () => context.revert()
   }, [])
 
-  const projects = [
-    {
-      title: "E-Commerce Web Application",
-      desc: "Built a full-stack e-commerce platform with authentication, product management, cart system, and order processing.",
-      tech: "Spring Boot, React, Oracle Database",
-      details:
-        "Includes login system, product listing, cart, order processing, and layered backend architecture.",
-      github: "https://github.com/Md-Mohseen-Ali/E-Commerce-Project", // 🔥 PUT YOUR LINK
-      highlight: true,
-    },
-    {
-      title: "Employee Management System",
-      desc: "Manage employee data with structured CRUD operations.",
-      tech: "Spring Boot, React, Oracle Database",
-      details: "Layered architecture with validation and REST API design.",
-      github: "https://github.com/Md-Mohseen-Ali/Employee-Management-System-",
-    },
-    {
-      title: "Library Management System",
-      desc: "System to manage books and transactions efficiently.",
-      tech: "Java, JDBC, Oracle Database",
-      details:
-        "Handles issue/return system with structured database handling.",
-      github: "https://github.com/Md-Mohseen-Ali/Library-management-system",
-    },
-  ]
+  useEffect(() => {
+    if (!selectedProject) return undefined
+
+    const previousFocus = document.activeElement
+    dialogRef.current?.focus()
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setSelectedProject(null)
+        return
+      }
+
+      if (event.key === "Tab" && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll('button:not([disabled]), a[href]')
+        )
+        if (!focusable.length) return
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault()
+          last.focus()
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault()
+          first.focus()
+        }
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown)
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown)
+      previousFocus?.focus?.()
+    }
+  }, [selectedProject])
 
   return (
     <section
       id="projects"
       ref={projectRef}
-      className="min-h-screen flex items-center px-6 relative overflow-hidden"
+      aria-labelledby="projects-heading"
+      className="relative flex min-h-screen items-center overflow-hidden px-5 py-24 sm:px-6"
     >
-      {/* Background Glow */}
-      <div className="absolute w-[500px] h-[500px] bg-indigo-500/20 blur-3xl rounded-full top-20 left-10"></div>
+      <div aria-hidden="true" className="absolute left-10 top-20 h-[500px] w-[500px] rounded-full bg-indigo-500/15 blur-3xl" />
 
-      <div className="max-w-6xl mx-auto w-full relative z-10">
-        <h2 className="text-5xl font-bold mb-12 text-center">
+      <div className="relative z-10 mx-auto w-full max-w-6xl">
+        <h2 id="projects-heading" className="mb-10 text-center text-3xl font-bold sm:mb-12 sm:text-4xl md:text-5xl">
           My <span className="text-indigo-400">Projects</span>
         </h2>
 
-        <div className="grid md:grid-cols-2 gap-8 items-stretch">
-          {projects.map((proj, index) => (
-            <div
-              key={index}
-              onClick={() => setSelectedProject(proj)}
-              className={`project-card cursor-pointer h-full flex flex-col relative group backdrop-blur-xl border rounded-2xl p-6 shadow-lg overflow-hidden transition-all duration-500
-              ${
-                proj.highlight
-                  ? "bg-indigo-500/10 border-indigo-400/40 scale-105 shadow-[0_0_50px_rgba(99,102,241,0.5)]"
-                  : "bg-white/10 border-indigo-400/20 hover:scale-[1.03] hover:shadow-[0_0_40px_rgba(99,102,241,0.3)]"
+        <div className="grid items-stretch gap-6 md:grid-cols-2">
+          {projects.map((project) => (
+            <article
+              key={project.title}
+              className={`project-card flex h-full flex-col rounded-2xl border p-6 shadow-lg backdrop-blur-xl transition-all duration-300 ${
+                project.highlight
+                  ? "border-indigo-400/40 bg-indigo-500/10 shadow-[0_0_35px_rgba(99,102,241,0.2)]"
+                  : "border-indigo-400/20 bg-white/10 hover:-translate-y-1 hover:border-indigo-400/40"
               }`}
             >
-              <div className="flex flex-col h-full">
-                <div className="flex-grow">
-                  <h3 className="text-2xl font-semibold mb-3 group-hover:text-indigo-300 transition">
-                    {proj.title}
-                  </h3>
-
-                  <p className="text-gray-400 mb-4">{proj.desc}</p>
-
-                  <p className="text-sm text-indigo-300 mb-2">
-                    {proj.tech}
-                  </p>
-                </div>
-
-                <div className="mt-auto">
-                  <button className="px-4 py-2 bg-indigo-500 rounded-lg">
-                    View
-                  </button>
-                </div>
+              <h3 className="mb-3 text-xl font-semibold sm:text-2xl">{project.title}</h3>
+              <p className="mb-4 flex-grow leading-relaxed text-gray-300">{project.desc}</p>
+              <p className="mb-5 text-sm leading-relaxed text-indigo-300">{project.tech}</p>
+              <div className="mt-auto flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(project)}
+                  aria-haspopup="dialog"
+                  className="rounded-lg bg-indigo-500 px-4 py-2 transition hover:bg-indigo-600"
+                >
+                  Project Details
+                </button>
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-indigo-400 px-4 py-2 transition hover:bg-indigo-500/15"
+                >
+                  Source Code
+                </a>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
 
-      {/* PROJECT MODAL */}
       {selectedProject && (
-        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
-          <div className="bg-[#0f172a] border border-indigo-400/30 rounded-2xl p-8 max-w-lg w-full relative">
-
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setSelectedProject(null)
+          }}
+        >
+          <div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-dialog-title"
+            tabIndex={-1}
+            className="relative w-full max-w-xl rounded-2xl border border-indigo-400/30 bg-[#0f172a] p-6 shadow-2xl outline-none sm:p-8"
+          >
             <button
+              type="button"
               onClick={() => setSelectedProject(null)}
-              className="absolute top-4 right-4"
+              aria-label="Close project details"
+              className="absolute right-4 top-4 rounded-lg px-3 py-1 text-2xl text-gray-300 hover:bg-white/10 hover:text-white"
             >
-              ✕
+              ×
             </button>
-
-            <h2 className="text-3xl font-bold mb-4">
+            <h2 id="project-dialog-title" className="mb-4 pr-10 text-2xl font-bold sm:text-3xl">
               {selectedProject.title}
             </h2>
-
-            <p className="text-gray-400 mb-4">
-              {selectedProject.desc}
-            </p>
-
-            <p className="text-indigo-300 mb-4">
-              {selectedProject.tech}
-            </p>
-
-            <p className="text-gray-500 mb-6">
-              {selectedProject.details}
-            </p>
-
-            {/* 🔥 BUTTONS */}
-            <div className="flex gap-4">
-
-              {/* LIVE BUTTON → COMING SOON */}
-              <button
-                onClick={() => setShowComingSoon(true)}
-                className="px-4 py-2 bg-indigo-500 rounded-lg"
-              >
-                Live 🚀
-              </button>
-
-              {/* GITHUB BUTTON */}
-              <a
-                href={selectedProject.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 border border-indigo-400 rounded-lg"
-              >
-                GitHub 💻
-              </a>
-
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* 🔥 COMING SOON MODAL */}
-      {showComingSoon && (
-        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
-          <div className="bg-[#0f172a] p-8 rounded-2xl text-center">
-
-            <h2 className="text-2xl font-bold mb-4">
-              Coming Soon 🚀
-            </h2>
-
-            <p className="text-gray-400 mb-6">
-              Live demo will be available soon.
-            </p>
-
-            <button
-              onClick={() => setShowComingSoon(false)}
-              className="px-4 py-2 bg-indigo-500 rounded-lg"
+            <p className="mb-4 leading-relaxed text-gray-300">{selectedProject.desc}</p>
+            <p className="mb-4 text-sm leading-relaxed text-indigo-300">{selectedProject.tech}</p>
+            <p className="mb-6 leading-relaxed text-gray-400">{selectedProject.details}</p>
+            <a
+              href={selectedProject.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex rounded-lg border border-indigo-400 px-4 py-2 transition hover:bg-indigo-500/15"
             >
-              Close
-            </button>
-
+              View repository
+            </a>
           </div>
         </div>
       )}

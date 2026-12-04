@@ -4,105 +4,77 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 gsap.registerPlugin(ScrollTrigger)
 
+const trainings = [
+  {
+    title: "Advanced Java Training",
+    org: "Naresh IT Technologies, Hyderabad",
+    date: "March 2024 – May 2024",
+    desc: "Completed Advanced Java training covering JDBC, Servlets, JSP and backend development concepts.",
+    highlight: true,
+  },
+  {
+    title: "DSA Summer Training Program",
+    org: "W3Grads (Angaar Batch)",
+    date: "June 2025 – July 2025",
+    desc: "Completed training in Data Structures and Algorithms using Java and C++.",
+  },
+]
+
 function Training() {
-  const trainingRef = useRef()
+  const trainingRef = useRef(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-
+    const context = gsap.context(() => {
       gsap.fromTo(
         ".training-card",
-        { opacity: 0, x: -80 },
+        { opacity: 0, x: -35 },
         {
           opacity: 1,
           x: 0,
-          stagger: 0.2,
-          duration: 0.8,
+          stagger: 0.15,
+          duration: 0.65,
           ease: "power3.out",
           scrollTrigger: {
             trigger: trainingRef.current,
             start: "top 85%",
-            toggleActions: "play reverse play reverse",
+            toggleActions: "play none none reverse",
           },
         }
       )
-
     }, trainingRef)
-
-    return () => ctx.revert()
+    return () => context.revert()
   }, [])
-
-  const trainings = [
-    {
-      title: "Advanced Java Training",
-      org: "Naresh IT Technologies, Hyderabad",
-      date: "March 2024 – May 2024",
-      desc: "Completed Advanced Java covering JDBC, Servlets, JSP, and backend development concepts.",
-      highlight: true,
-    },
-    {
-      title: "DSA Summer Training Program",
-      org: "W3Grads (Angaar Batch)",
-      date: "June 2025 – July 2025",
-      desc: "Completed intensive training in Data Structures and Algorithms using Java/C++ with industrial problem-solving practices.",
-    },
-  ]
 
   return (
     <section
       id="training"
       ref={trainingRef}
-      className="min-h-screen flex items-center px-6 relative overflow-hidden"
+      aria-labelledby="training-heading"
+      className="relative flex min-h-screen items-center overflow-hidden px-5 py-24 sm:px-6"
     >
-      {/* 🔥 Background Glow */}
-      <div className="absolute w-[500px] h-[500px] bg-purple-500/20 blur-3xl rounded-full top-20 left-10"></div>
-
-      <div className="max-w-5xl mx-auto w-full relative z-10">
-
-        {/* 🔥 Heading */}
-        <h2 className="text-5xl font-bold mb-12 text-center">
+      <div aria-hidden="true" className="absolute left-10 top-20 h-[500px] w-[500px] rounded-full bg-purple-500/15 blur-3xl" />
+      <div className="relative z-10 mx-auto w-full max-w-5xl">
+        <h2 id="training-heading" className="mb-10 text-center text-3xl font-bold sm:mb-12 sm:text-4xl md:text-5xl">
           My <span className="text-indigo-400">Training</span>
         </h2>
 
-        {/* 🔥 Timeline */}
-        <div className="relative border-l border-indigo-400/30 pl-6 space-y-10">
-
-          {trainings.map((item, index) => (
-            <div
-              key={index}
-              className={`training-card relative backdrop-blur-xl border rounded-xl p-6 shadow-lg
-              ${item.highlight
-                ? "bg-indigo-500/10 border-indigo-400/40 shadow-[0_0_30px_rgba(99,102,241,0.4)]"
-                : "bg-white/10 border-indigo-400/20"
+        <div className="relative space-y-8 border-l border-indigo-400/30 pl-6 sm:space-y-10 sm:pl-8">
+          {trainings.map((item) => (
+            <article
+              key={item.title}
+              className={`training-card relative rounded-xl border p-5 shadow-lg backdrop-blur-xl sm:p-6 ${
+                item.highlight
+                  ? "border-indigo-400/40 bg-indigo-500/10 shadow-[0_0_25px_rgba(99,102,241,0.2)]"
+                  : "border-indigo-400/20 bg-white/10"
               }`}
             >
-
-              {/* 🔥 Timeline Dot */}
-              <div className="absolute -left-3 top-6 w-5 h-5 bg-indigo-400 rounded-full"></div>
-
-              {/* 🔥 Title */}
-              <h3 className="text-xl font-semibold mb-2">
-                {item.title}
-              </h3>
-
-              {/* 🔥 Organization */}
-              <p className="text-indigo-300 text-sm mb-1">
-                {item.org}
-              </p>
-
-              {/* 🔥 Date */}
-              <p className="text-xs text-gray-500 mb-2">
-                {item.date}
-              </p>
-
-              {/* 🔥 Description */}
-              <p className="text-gray-400 text-sm">
-                {item.desc}
-              </p>
-
-            </div>
+              <div aria-hidden="true" className="absolute -left-[2.05rem] top-6 h-4 w-4 rounded-full border-2 border-[#0f172a] bg-indigo-400 sm:-left-[2.55rem]" />
+              <h3 className="mb-2 text-lg font-semibold sm:text-xl">{item.title}</h3>
+              <p className="mb-1 text-sm text-indigo-300">{item.org}</p>
+              <p className="mb-2 text-xs text-gray-500">{item.date}</p>
+              <p className="text-sm leading-relaxed text-gray-400">{item.desc}</p>
+            </article>
           ))}
-
         </div>
       </div>
     </section>

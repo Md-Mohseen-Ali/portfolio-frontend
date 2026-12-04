@@ -1,16 +1,32 @@
-# React + Vite
+# Mohseen Ali — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal developer portfolio built with React and Vite. It presents my background, technical skills, training, certifications, projects and contact form.
 
-Currently, two official plugins are available:
+## Technology
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 and Vite
+- Tailwind CSS
+- Framer Motion and GSAP
+- React Icons
+- Contact form connected to a Spring Boot REST API
 
-## React Compiler
+## Run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Install Node.js 22 or a compatible current LTS release.
+2. Install dependencies with `npm ci`.
+3. Start the development server with `npm run dev`.
+4. Create a production build with `npm run build`.
 
-## Expanding the ESLint configuration
+## Contact API configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The contact form uses `VITE_CONTACT_API_URL` as its backend base URL. For local development, create a `.env.local` file and set:
+
+```env
+VITE_CONTACT_API_URL=http://localhost:8080
+```
+
+The deployed site currently defaults to the portfolio contact API URL when this variable is not provided. Do not put database passwords, API secrets or other private credentials in Vite environment variables: Vite exposes variables prefixed with `VITE_` to the browser bundle.
+
+## Deployment
+
+The frontend is deployed on Vercel. The production contact API must allow the deployed frontend origin through its CORS configuration and must have its database environment variables configured on the backend hosting platform.

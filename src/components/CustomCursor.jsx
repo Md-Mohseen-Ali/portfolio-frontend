@@ -2,26 +2,29 @@ import { motion, useMotionValue, useSpring } from "framer-motion"
 import { useEffect } from "react"
 
 function CustomCursor() {
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
-
+  const mouseX = useMotionValue(-40)
+  const mouseY = useMotionValue(-40)
   const springX = useSpring(mouseX, { stiffness: 100, damping: 20 })
   const springY = useSpring(mouseY, { stiffness: 100, damping: 20 })
 
   useEffect(() => {
-    const move = (e) => {
-      mouseX.set(e.clientX - 16)
-      mouseY.set(e.clientY - 16)
+    if (window.matchMedia("(hover: none), (pointer: coarse), (prefers-reduced-motion: reduce)").matches) {
+      return undefined
     }
 
-    window.addEventListener("mousemove", move)
+    const move = (event) => {
+      mouseX.set(event.clientX - 16)
+      mouseY.set(event.clientY - 16)
+    }
+    window.addEventListener("mousemove", move, { passive: true })
     return () => window.removeEventListener("mousemove", move)
-  }, [])
+  }, [mouseX, mouseY])
 
   return (
     <motion.div
+      aria-hidden="true"
       style={{ x: springX, y: springY }}
-      className="fixed top-0 left-0 w-8 h-8 bg-indigo-500/30 rounded-full pointer-events-none z-50 blur-md"
+      className="pointer-events-none fixed left-0 top-0 z-[60] hidden h-8 w-8 rounded-full bg-indigo-500/30 blur-md md:block"
     />
   )
 }
