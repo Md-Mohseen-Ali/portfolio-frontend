@@ -1,4 +1,4 @@
-import { motion } from "framer-motion"
+import { motion as Motion } from "framer-motion"
 import { useState } from "react"
 import { FaGithub, FaLinkedin } from "react-icons/fa"
 

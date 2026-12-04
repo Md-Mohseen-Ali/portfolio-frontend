@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react"
 import { createPortal } from "react-dom"
-import { motion } from "framer-motion"
+import { motion as Motion } from "framer-motion"
 
 function ResumeModal({ isOpen, onClose }) {
   const dialogRef = useRef(null)
