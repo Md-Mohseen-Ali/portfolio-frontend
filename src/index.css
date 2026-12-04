@@ -52,8 +52,15 @@ button:focus-visible {
   border-color: #d2d9cc !important;
 }
 
+[class~="bg-indigo-400"],
 [class~="bg-indigo-500"] {
   background-color: #657653 !important;
+}
+[class*="hover:bg-indigo-600"]:hover {
+  background-color: #4f6043 !important;
+}
+[class*="hover:bg-indigo-500"]:hover {
+  background-color: rgb(101 118 83 / 0.14) !important;
 }
 [class~="bg-indigo-500/10"],
 [class~="bg-indigo-500/15"] {
