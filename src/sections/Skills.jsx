@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react"
+import { useRef } from "react"
 import { motion as Motion } from "framer-motion"
 import { FiCode, FiDatabase, FiGitBranch, FiMonitor } from "react-icons/fi"
 
@@ -31,12 +31,6 @@ const skillGroups = [
 
 function Skills() {
   const skillsRef = useRef(null)
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined
-    const context = Motion
-    return () => context
-  }, [])
 
   return (
     <section id="skills" ref={skillsRef} aria-labelledby="skills-heading" className="relative flex min-h-screen items-center overflow-hidden px-5 py-24 sm:px-6">
