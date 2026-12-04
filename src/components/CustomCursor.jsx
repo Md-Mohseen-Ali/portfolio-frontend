@@ -1,20 +1,21 @@
 import { motion as Motion, useMotionValue, useSpring } from "framer-motion"
 import { useEffect, useState } from "react"
 
+const supportsCustomCursor =
+  typeof window !== "undefined" &&
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
 function CustomCursor() {
   const mouseX = useMotionValue(-40)
   const mouseY = useMotionValue(-40)
   const ringX = useSpring(mouseX, { stiffness: 260, damping: 28, mass: 0.45 })
   const ringY = useSpring(mouseY, { stiffness: 260, damping: 28, mass: 0.45 })
-  const [enabled, setEnabled] = useState(false)
   const [hovering, setHovering] = useState(false)
 
   useEffect(() => {
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)")
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
-    if (!finePointer.matches || reducedMotion.matches) return undefined
+    if (!supportsCustomCursor) return undefined
 
-    setEnabled(true)
     document.documentElement.classList.add("custom-cursor-enabled")
 
     const move = (event) => {
@@ -41,7 +42,7 @@ function CustomCursor() {
     }
   }, [mouseX, mouseY])
 
-  if (!enabled) return null
+  if (!supportsCustomCursor) return null
 
   return (
     <>
