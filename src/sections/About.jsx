@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useTransform } from "framer-motion"
+import { motion as Motion, useMotionValue, useTransform } from "framer-motion"
 import { useEffect, useRef } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -55,7 +55,7 @@ function About() {
       aria-labelledby="about-heading"
       className="relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-24 sm:px-6"
     >
-      <motion.div
+      <Motion.div
         aria-hidden="true"
         animate={{ x: [0, 70, -70, 0], y: [0, -35, 35, 0] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
@@ -87,7 +87,7 @@ function About() {
         </div>
 
         <div className="flex items-center justify-center">
-          <motion.div
+          <Motion.div
             className="about-item relative"
             style={{ rotateX, rotateY }}
             onMouseMove={handleMouseMove}

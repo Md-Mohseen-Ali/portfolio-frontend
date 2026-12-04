@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useTransform } from "framer-motion"
+import { motion as Motion, useMotionValue, useTransform } from "framer-motion"
 import { useEffect, useRef, useState } from "react"
 import { gsap } from "gsap"
 import ResumeModal from "../components/ResumeModal"
@@ -50,12 +50,12 @@ function Landing() {
         onMouseMove={handleMouseMove}
         className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-5 pb-12 pt-28 sm:px-6"
       >
-        <motion.div
+        <Motion.div
           aria-hidden="true"
           style={{ x: glowX, y: glowY }}
           className="absolute h-[min(80vw,600px)] w-[min(80vw,600px)] rounded-full bg-indigo-500/20 blur-3xl"
         />
-        <motion.div
+        <Motion.div
           aria-hidden="true"
           animate={{ y: [0, -16, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
@@ -67,7 +67,7 @@ function Landing() {
             Hi, I'm Mohseen
           </h1>
 
-          <motion.h2
+          <Motion.h2
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, type: "spring" }}
@@ -76,7 +76,7 @@ function Landing() {
             Aspiring Java Backend Developer
           </motion.h2>
 
-          <motion.p
+          <Motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}

@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useSpring } from "framer-motion"
+import { motion as Motion, useMotionValue, useSpring } from "framer-motion"
 import { useEffect } from "react"
 
 function CustomCursor() {
@@ -21,7 +21,7 @@ function CustomCursor() {
   }, [mouseX, mouseY])
 
   return (
-    <motion.div
+    <Motion.div
       aria-hidden="true"
       style={{ x: springX, y: springY }}
       className="pointer-events-none fixed left-0 top-0 z-[60] hidden h-8 w-8 rounded-full bg-indigo-500/30 blur-md md:block"

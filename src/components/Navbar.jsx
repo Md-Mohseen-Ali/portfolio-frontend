@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { motion, useMotionValue, useTransform } from "framer-motion"
+import { motion as Motion, useMotionValue, useTransform } from "framer-motion"
 import ResumeModal from "../components/ResumeModal"
 
 const navItems = [
@@ -76,7 +76,7 @@ function Navbar() {
 
   return (
     <>
-      <motion.nav
+      <Motion.nav
         aria-label="Main navigation"
         onMouseMove={handleMouseMove}
         initial={{ y: -80, opacity: 0 }}
@@ -87,7 +87,7 @@ function Navbar() {
             : "bg-transparent py-4"
         }`}
       >
-        <motion.div
+        <Motion.div
           aria-hidden="true"
           style={{ left: glowX, top: glowY }}
           className="pointer-events-none fixed z-0 hidden h-[250px] w-[250px] rounded-full bg-indigo-500/10 blur-3xl md:block"
@@ -107,7 +107,7 @@ function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <motion.button
+            <Motion.button
               type="button"
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
@@ -131,7 +131,7 @@ function Navbar() {
         </div>
 
         {mobileOpen && (
-          <motion.div
+          <Motion.div
             id="mobile-navigation"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}

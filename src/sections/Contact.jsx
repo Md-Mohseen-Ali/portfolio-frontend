@@ -48,7 +48,7 @@ function Contact() {
       aria-labelledby="contact-heading"
       className="relative flex min-h-screen items-center overflow-hidden px-5 py-24 sm:px-6"
     >
-      <motion.div
+      <Motion.div
         aria-hidden="true"
         animate={{ x: [0, 90, -90, 0], y: [0, -45, 45, 0] }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
@@ -56,7 +56,7 @@ function Contact() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-4xl">
-        <motion.h2
+        <Motion.h2
           id="contact-heading"
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -67,7 +67,7 @@ function Contact() {
           Contact <span className="text-indigo-400">Me</span>
         </motion.h2>
 
-        <motion.form
+        <Motion.form
           onSubmit={handleSubmit}
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}

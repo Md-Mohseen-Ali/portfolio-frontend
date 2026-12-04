@@ -57,7 +57,7 @@ function ResumeModal({ isOpen, onClose }) {
         if (event.target === event.currentTarget) onClose()
       }}
     >
-      <motion.div
+      <Motion.div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
