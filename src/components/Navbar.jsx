@@ -30,9 +30,11 @@ function Navbar() {
       }
       setActive(current)
     }
+
     const handleResize = () => {
       if (window.innerWidth >= 1280) setMobileOpen(false)
     }
+
     handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
     window.addEventListener("resize", handleResize)
@@ -49,11 +51,12 @@ function Navbar() {
           href={"#" + item.id}
           aria-current={active === item.id ? "location" : undefined}
           onClick={() => mobile && setMobileOpen(false)}
-          className={"block rounded-md px-3 py-2 text-sm font-medium transition-colors " + (
-            active === item.id
-              ? "bg-[#e6eadf] text-[#46583d]"
-              : "text-[#59645b] hover:bg-[#eceee6] hover:text-[#263129]"
-          )}
+          className={
+            "block whitespace-nowrap rounded-lg px-3 py-2.5 text-[13px] font-semibold tracking-[0.005em] transition-colors duration-200 2xl:text-sm " +
+            (active === item.id
+              ? "bg-[#e7ecdf] text-[#35482f] ring-1 ring-inset ring-[#d5dfca]"
+              : "text-[#344037] hover:bg-[#f0f2ec] hover:text-[#263129]")
+          }
         >
           {item.name}
         </a>
@@ -64,54 +67,77 @@ function Navbar() {
     <>
       <Motion.nav
         aria-label="Main navigation"
-        initial={{ y: -34, opacity: 0 }}
+        initial={{ y: -30, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.45, ease: "easeOut" }}
-        className={"fixed left-0 top-0 z-50 w-full transition-all duration-300 " + (
-          scrolled
-            ? "border-b border-[#e0e1d9] bg-[#f4f1e9]/95 py-2 shadow-[0_4px_22px_rgba(38,49,41,0.04)]"
-            : "bg-[#f4f1e9]/80 py-4"
-        )}
+        className={
+          "fixed inset-x-0 z-50 mx-auto w-[calc(100%-2rem)] max-w-7xl transition-all duration-300 " +
+          (scrolled ? "top-2" : "top-3")
+        }
       >
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-6">
-          <a href="#home" onClick={() => setMobileOpen(false)} className="text-xl font-bold tracking-tight text-[#263129]">
-            Mohseen<span className="text-[#657653]">.</span>
+        <div
+          className={
+            "relative flex items-center justify-between rounded-2xl border bg-[#fffdf8] px-3 py-2.5 transition-all duration-300 sm:px-4 lg:px-5 " +
+            (scrolled
+              ? "border-[#cbd3c4] shadow-[0_12px_34px_rgba(38,49,41,0.13)]"
+              : "border-[#d8ddd1] shadow-[0_8px_26px_rgba(38,49,41,0.09)]")
+          }
+        >
+          <a
+            href="#home"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Mohseen, back to home"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg py-1 text-xl font-extrabold tracking-[-0.045em] text-[#263129] transition-opacity hover:opacity-80"
+          >
+            Mohseen<span className="-ml-2 text-[#657653]">.</span>
+            <span className="ml-1 hidden border-l border-[#d8ddd1] pl-3 text-[10px] font-bold uppercase tracking-[0.14em] text-[#68745b] 2xl:inline">
+              Portfolio
+            </span>
           </a>
-          <ul className="hidden items-center gap-1 xl:flex">{renderNavItems()}</ul>
-          <div className="flex items-center gap-2">
+
+          <ul className="hidden items-center gap-0.5 xl:flex">{renderNavItems()}</ul>
+
+          <div className="flex shrink-0 items-center gap-2">
             <Motion.button
               type="button"
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.97 }}
               onClick={() => setOpenResume(true)}
-              className="inline-flex items-center gap-2 rounded-md bg-[#657653] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#4f6043] sm:px-5"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#536644] px-3.5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#405235] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#536644] sm:px-4"
             >
               <FiFileText aria-hidden="true" size={16} />
               Resume
             </Motion.button>
+
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#d7dbd0] text-[#263129] xl:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#cbd4c4] bg-[#edf0e8] text-[#344b37] transition-colors hover:border-[#a9b69d] hover:bg-[#e3e9dc] xl:hidden"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
-              onClick={() => setMobileOpen(value => !value)}
+              onClick={() => setMobileOpen((value) => !value)}
             >
               {mobileOpen ? <FiX size={21} /> : <FiMenu size={21} />}
             </button>
           </div>
+
+          {mobileOpen && (
+            <Motion.div
+              id="mobile-navigation"
+              initial={{ opacity: 0, y: -7 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.18, ease: "easeOut" }}
+              className="absolute left-0 right-0 top-full mt-2 rounded-2xl border border-[#d8ddd1] bg-[#fffdf8] p-3 shadow-[0_14px_36px_rgba(38,49,41,0.16)] xl:hidden"
+            >
+              <p className="mb-2 px-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#74806d]">
+                Navigate to
+              </p>
+              <ul className="grid grid-cols-2 gap-1.5">{renderNavItems(true)}</ul>
+            </Motion.div>
+          )}
         </div>
-        {mobileOpen && (
-          <Motion.div
-            id="mobile-navigation"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="absolute left-0 right-0 top-full border-b border-[#e0e1d9] bg-[#f4f1e9] px-5 py-4 shadow-lg xl:hidden"
-          >
-            <ul className="grid grid-cols-2 gap-2">{renderNavItems(true)}</ul>
-          </Motion.div>
-        )}
       </Motion.nav>
+
       <ResumeModal isOpen={openResume} onClose={() => setOpenResume(false)} />
     </>
   )
