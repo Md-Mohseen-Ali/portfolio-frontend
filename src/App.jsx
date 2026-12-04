@@ -1,6 +1,7 @@
 import { MotionConfig } from "framer-motion"
 
 import Navbar from "./components/Navbar"
+import CustomCursor from "./components/CustomCursor"
 import Landing from "./sections/Landing"
 import About from "./sections/About"
 import Projects from "./sections/Projects"
@@ -13,6 +14,7 @@ import Contact from "./sections/Contact"
 function App() {
   return (
     <MotionConfig reducedMotion="user">
+      <CustomCursor />
       <div className="min-h-screen overflow-x-hidden bg-[#f4f1e9] text-[#263129]">
         <Navbar />
         <main>
