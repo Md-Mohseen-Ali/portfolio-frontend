@@ -42,12 +42,12 @@ function Landing() {
           <Motion.aside initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25, duration: 0.65, ease: "easeOut" }} className="rounded-xl border border-[#dedfd5] bg-[#fffdf8] p-6 shadow-[0_18px_55px_rgba(38,49,41,0.07)] sm:p-7" aria-label="Current technical focus">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#826d53]">Current toolkit</p>
             <div className="mt-6 space-y-5">
-              {focusAreas.map(({ number, title, items, Icon }) => (
-                <div key={number} className="grid grid-cols-[34px_1fr] gap-3 border-b border-[#ecece4] pb-4 last:border-0 last:pb-0">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#edf0e8] text-[#657653]"><Icon size={17} aria-hidden="true" /></div>
+              {focusAreas.map((area) => (
+                <div key={area.number} className="grid grid-cols-[34px_1fr] gap-3 border-b border-[#ecece4] pb-4 last:border-0 last:pb-0">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#edf0e8] text-[#657653]"><area.Icon size={17} aria-hidden="true" /></div>
                   <div>
-                    <div className="flex items-center gap-2"><span className="font-mono text-[11px] text-[#a77857]">{number}</span><h2 className="text-sm font-bold text-[#303b32]">{title}</h2></div>
-                    <p className="mt-1 text-sm font-medium leading-6 text-[#626c63]">{items}</p>
+                    <div className="flex items-center gap-2"><span className="font-mono text-[11px] text-[#a77857]">{area.number}</span><h2 className="text-sm font-bold text-[#303b32]">{area.title}</h2></div>
+                    <p className="mt-1 text-sm font-medium leading-6 text-[#626c63]">{area.items}</p>
                   </div>
                 </div>
               ))}
