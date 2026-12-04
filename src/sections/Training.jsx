@@ -24,6 +24,8 @@ function Training() {
   const trainingRef = useRef(null)
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined
+
     const context = gsap.context(() => {
       gsap.fromTo(
         ".training-card",

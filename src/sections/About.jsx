@@ -13,6 +13,8 @@ function About() {
   const rotateY = useTransform(mouseX, [-100, 100], [-7, 7])
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined
+
     const context = gsap.context(() => {
       gsap.fromTo(
         ".about-item",

@@ -34,7 +34,7 @@ function Navbar() {
     }
 
     const handleResize = () => {
-      if (window.innerWidth >= 768) setMobileOpen(false)
+      if (window.innerWidth >= 1280) setMobileOpen(false)
     }
 
     handleScroll()
@@ -102,7 +102,7 @@ function Navbar() {
             Mohseen.dev
           </a>
 
-          <ul className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-1 backdrop-blur-lg md:flex">
+          <ul className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-1 backdrop-blur-lg xl:flex">
             {renderNavItems()}
           </ul>
 
@@ -119,7 +119,7 @@ function Navbar() {
 
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-xl text-white md:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-xl text-white xl:hidden"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
@@ -135,7 +135,7 @@ function Navbar() {
             id="mobile-navigation"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="absolute left-0 right-0 top-full border-b border-white/10 bg-[#0f172a]/95 px-5 py-4 shadow-xl backdrop-blur-xl md:hidden"
+            className="absolute left-0 right-0 top-full border-b border-white/10 bg-[#0f172a]/95 px-5 py-4 shadow-xl backdrop-blur-xl xl:hidden"
           >
             <ul className="grid grid-cols-2 gap-2">
               {renderNavItems(true)}

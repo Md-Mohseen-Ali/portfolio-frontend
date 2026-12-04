@@ -42,6 +42,8 @@ function Certifications() {
   const dialogRef = useRef(null)
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined
+
     const context = gsap.context(() => {
       gsap.fromTo(
         ".cert-card",
@@ -66,13 +68,32 @@ function Certifications() {
   useEffect(() => {
     if (!selected) return undefined
     const previousFocus = document.activeElement
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
     dialogRef.current?.querySelector("button")?.focus()
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") setSelected(null)
+      if (event.key === "Escape") {
+        setSelected(null)
+        return
+      }
+      if (event.key === "Tab" && dialogRef.current) {
+        const focusable = Array.from(dialogRef.current.querySelectorAll('button:not([disabled]), a[href]'))
+        if (!focusable.length) return
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault()
+          last.focus()
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault()
+          first.focus()
+        }
+      }
     }
     window.addEventListener("keydown", handleKeyDown)
     return () => {
       window.removeEventListener("keydown", handleKeyDown)
+      document.body.style.overflow = previousOverflow
       previousFocus?.focus?.()
     }
   }, [selected])

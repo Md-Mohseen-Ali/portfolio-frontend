@@ -26,6 +26,8 @@ function Skills() {
   const skillsRef = useRef(null)
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined
+
     const context = gsap.context(() => {
       gsap.fromTo(
         ".skill-card",
