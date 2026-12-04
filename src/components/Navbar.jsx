@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { motion as Motion, useMotionValue, useTransform } from "framer-motion"
+import { motion as Motion } from "framer-motion"
 import ResumeModal from "../components/ResumeModal"
 
 const navItems = [
@@ -21,22 +21,17 @@ function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
-
+      setScrolled(window.scrollY > 36)
       let current = "home"
       for (const item of navItems) {
         const section = document.getElementById(item.id)
-        if (section && window.scrollY >= section.offsetTop - 140) {
-          current = item.id
-        }
+        if (section && window.scrollY >= section.offsetTop - 150) current = item.id
       }
       setActive(current)
     }
-
     const handleResize = () => {
       if (window.innerWidth >= 1280) setMobileOpen(false)
     }
-
     handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
     window.addEventListener("resize", handleResize)
@@ -46,28 +41,18 @@ function Navbar() {
     }
   }, [])
 
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
-  const glowX = useTransform(mouseX, (value) => value - 120)
-  const glowY = useTransform(mouseY, (value) => value - 120)
-
-  const handleMouseMove = (event) => {
-    mouseX.set(event.clientX)
-    mouseY.set(event.clientY)
-  }
-
   const renderNavItems = (mobile = false) =>
     navItems.map((item) => (
       <li key={item.id}>
         <a
-          href={`#${item.id}`}
+          href={"#" + item.id}
           aria-current={active === item.id ? "location" : undefined}
           onClick={() => mobile && setMobileOpen(false)}
-          className={`block rounded-full px-3 py-2 text-sm transition-colors ${
+          className={"block rounded-md px-3 py-2 text-sm transition-colors " + (
             active === item.id
-              ? "bg-indigo-500/20 text-indigo-200"
-              : "text-gray-300 hover:bg-white/10 hover:text-white"
-          }`}
+              ? "bg-[#e6eadf] text-[#46583d]"
+              : "text-[#687168] hover:bg-[#eceee6] hover:text-[#263129]"
+          )}
         >
           {item.name}
         </a>
@@ -78,76 +63,36 @@ function Navbar() {
     <>
       <Motion.nav
         aria-label="Main navigation"
-        onMouseMove={handleMouseMove}
-        initial={{ y: -80, opacity: 0 }}
+        initial={{ y: -34, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        className={`fixed left-0 top-0 z-50 w-full transition-all duration-500 ${
+        transition={{ duration: 0.45, ease: "easeOut" }}
+        className={"fixed left-0 top-0 z-50 w-full transition-all duration-300 " + (
           scrolled
-            ? "border-b border-indigo-400/10 bg-[#0f172a]/90 py-2 backdrop-blur-xl"
-            : "bg-transparent py-4"
-        }`}
+            ? "border-b border-[#e0e1d9] bg-[#f4f1e9]/95 py-2 shadow-[0_4px_22px_rgba(38,49,41,0.04)]"
+            : "bg-[#f4f1e9]/80 py-4"
+        )}
       >
-        <Motion.div
-          aria-hidden="true"
-          style={{ left: glowX, top: glowY }}
-          className="pointer-events-none fixed z-0 hidden h-[250px] w-[250px] rounded-full bg-indigo-500/10 blur-3xl md:block"
-        />
-
-        <div className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-6">
-          <a
-            href="#home"
-            onClick={() => setMobileOpen(false)}
-            className="text-xl font-bold text-transparent bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text"
-          >
-            Mohseen.dev
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-6">
+          <a href="#home" onClick={() => setMobileOpen(false)} className="text-xl font-semibold tracking-tight text-[#263129]">
+            Mohseen<span className="text-[#657653]">.</span>
           </a>
-
-          <ul className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-1 backdrop-blur-lg xl:flex">
-            {renderNavItems()}
-          </ul>
-
+          <ul className="hidden items-center gap-1 xl:flex">{renderNavItems()}</ul>
           <div className="flex items-center gap-2">
-            <Motion.button
-              type="button"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
-              onClick={() => setOpenResume(true)}
-              className="rounded-lg bg-indigo-500 px-4 py-2 text-sm text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-600 sm:px-5"
-            >
+            <Motion.button type="button" whileHover={{ y: -1 }} whileTap={{ scale: 0.97 }} onClick={() => setOpenResume(true)} className="rounded-md bg-[#657653] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#4f6043] sm:px-5">
               Resume
             </Motion.button>
-
-            <button
-              type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-xl text-white xl:hidden"
-              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-navigation"
-              onClick={() => setMobileOpen((value) => !value)}
-            >
+            <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#d7dbd0] text-xl text-[#263129] xl:hidden" aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setMobileOpen(value => !value)}>
               {mobileOpen ? "×" : "☰"}
             </button>
           </div>
         </div>
-
         {mobileOpen && (
-          <Motion.div
-            id="mobile-navigation"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="absolute left-0 right-0 top-full border-b border-white/10 bg-[#0f172a]/95 px-5 py-4 shadow-xl backdrop-blur-xl xl:hidden"
-          >
-            <ul className="grid grid-cols-2 gap-2">
-              {renderNavItems(true)}
-            </ul>
+          <Motion.div id="mobile-navigation" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="absolute left-0 right-0 top-full border-b border-[#e0e1d9] bg-[#f4f1e9] px-5 py-4 shadow-lg xl:hidden">
+            <ul className="grid grid-cols-2 gap-2">{renderNavItems(true)}</ul>
           </Motion.div>
         )}
       </Motion.nav>
-
-      <ResumeModal
-        isOpen={openResume}
-        onClose={() => setOpenResume(false)}
-      />
+      <ResumeModal isOpen={openResume} onClose={() => setOpenResume(false)} />
     </>
   )
 }
