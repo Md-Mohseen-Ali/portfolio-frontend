@@ -14,18 +14,15 @@ Personal developer portfolio built with React and Vite. It presents my backgroun
 
 1. Install Node.js 22 or a compatible current LTS release.
 2. Install dependencies with `npm ci`.
-3. Start the development server with `npm run dev`.
-4. Create a production build with `npm run build`.
+3. Copy `.env.example` to `.env.local` and set the contact API base URL.
+4. Start the development server with `npm run dev`.
+5. Create a production build with `npm run build`.
 
 ## Contact API configuration
 
-The contact form uses `VITE_CONTACT_API_URL` as its backend base URL. For local development, create a `.env.local` file and set:
+The contact form uses `VITE_CONTACT_API_URL` as its backend base URL. The example file points to a local backend at `http://localhost:8080`.
 
-```env
-VITE_CONTACT_API_URL=http://localhost:8080
-```
-
-The deployed site currently defaults to the portfolio contact API URL when this variable is not provided. Do not put database passwords, API secrets or other private credentials in Vite environment variables: Vite exposes variables prefixed with `VITE_` to the browser bundle.
+The deployed site falls back to the published contact API URL when this variable is not provided. Do not put database passwords, API secrets or other private credentials in Vite environment variables: Vite exposes variables prefixed with `VITE_` to the browser bundle.
 
 ## Deployment
 
