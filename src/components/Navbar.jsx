@@ -115,7 +115,7 @@ function Navbar() {
               className="rounded-lg bg-indigo-500 px-4 py-2 text-sm text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-600 sm:px-5"
             >
               Resume
-            </motion.button>
+            </Motion.button>
 
             <button
               type="button"
@@ -140,9 +140,9 @@ function Navbar() {
             <ul className="grid grid-cols-2 gap-2">
               {renderNavItems(true)}
             </ul>
-          </motion.div>
+          </Motion.div>
         )}
-      </motion.nav>
+      </Motion.nav>
 
       <ResumeModal
         isOpen={openResume}

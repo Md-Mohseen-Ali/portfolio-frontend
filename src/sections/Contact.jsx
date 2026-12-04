@@ -65,7 +65,7 @@ function Contact() {
           className="mb-10 text-center text-3xl font-bold sm:text-4xl md:text-5xl"
         >
           Contact <span className="text-indigo-400">Me</span>
-        </motion.h2>
+        </Motion.h2>
 
         <Motion.form
           onSubmit={handleSubmit}
@@ -149,7 +149,7 @@ function Contact() {
               </span>
             )}
           </p>
-        </motion.form>
+        </Motion.form>
 
         <div className="mt-10 text-center">
           <p className="mb-4 text-gray-400">Let's Connect</p>

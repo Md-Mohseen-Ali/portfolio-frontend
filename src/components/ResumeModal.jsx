@@ -82,7 +82,7 @@ function ResumeModal({ isOpen, onClose }) {
           title="Md Mohseen Ali resume"
           className="h-full w-full"
         />
-      </motion.div>
+      </Motion.div>
     </div>,
     document.body
   )

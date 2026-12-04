@@ -74,7 +74,7 @@ function Landing() {
             className="mt-4 text-xl text-gray-300 sm:text-2xl"
           >
             Aspiring Java Backend Developer
-          </motion.h2>
+          </Motion.h2>
 
           <Motion.p
             initial={{ opacity: 0 }}
@@ -84,7 +84,7 @@ function Landing() {
           >
             I build Java applications and explore backend engineering through
             Spring Boot, REST APIs and relational databases.
-          </motion.p>
+          </Motion.p>
 
           <div className="hero-actions mt-8 flex flex-wrap justify-center gap-3 sm:gap-4">
             <a

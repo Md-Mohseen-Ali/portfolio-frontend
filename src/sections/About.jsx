@@ -104,7 +104,7 @@ function About() {
             <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg border border-indigo-400/40 bg-[#0f172a]/90 px-4 py-2 text-sm backdrop-blur-md">
               Java Backend Developer
             </div>
-          </motion.div>
+          </Motion.div>
         </div>
       </div>
     </section>
