@@ -1,4 +1,5 @@
 import { MotionConfig } from "framer-motion"
+import { Analytics } from "@vercel/analytics/react"
 
 import Navbar from "./components/Navbar"
 import CustomCursor from "./components/CustomCursor"
@@ -28,6 +29,7 @@ function App() {
           <Contact />
         </main>
       </div>
+      <Analytics />
     </MotionConfig>
   )
 }
