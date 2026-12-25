@@ -1,7 +1,8 @@
 import { motion as Motion } from "framer-motion"
 import { useState } from "react"
-import { FiCode, FiDatabase, FiGitBranch, FiMonitor } from "react-icons/fi"
+import { FiCode, FiDatabase, FiGitBranch, FiMonitor, FiPlay } from "react-icons/fi"
 import ResumeModal from "../components/ResumeModal"
+import IntroductionVideoModal from "../components/IntroductionVideoModal"
 
 const focusAreas = [
   { number: "01", title: "Backend", items: "Java · Spring Boot · REST APIs", Icon: FiCode },
@@ -12,6 +13,7 @@ const focusAreas = [
 
 function Landing() {
   const [openResume, setOpenResume] = useState(false)
+  const [openIntroduction, setOpenIntroduction] = useState(false)
 
   return (
     <>
@@ -32,6 +34,9 @@ function Landing() {
             </Motion.p>
             <Motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.32, duration: 0.5 }} className="mt-9 flex flex-wrap gap-3">
               <a href="#projects" className="inline-flex items-center gap-2 rounded-md bg-[#657653] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#4f6043]">Explore projects <span aria-hidden="true">↗</span></a>
+              <button type="button" onClick={() => setOpenIntroduction(true)} className="inline-flex items-center gap-2 rounded-md border border-[#cbd1c4] bg-[#fffdf8] px-5 py-3 text-sm font-semibold text-[#303b32] transition hover:-translate-y-0.5 hover:border-[#8c9a7d] hover:bg-[#edf0e8]">
+                <FiPlay size={15} aria-hidden="true" /> Watch introduction
+              </button>
               <button type="button" onClick={() => setOpenResume(true)} className="rounded-md border border-[#cbd1c4] bg-[#fffdf8] px-5 py-3 text-sm font-semibold text-[#303b32] transition hover:-translate-y-0.5 hover:border-[#8c9a7d]">View CV</button>
               <a href="/resume.pdf" download="Md_Mohseen_Ali_Resume.pdf" className="rounded-md px-4 py-3 text-sm font-semibold text-[#596b4b] transition hover:bg-[#e8eadf]">Download CV ↓</a>
             </Motion.div>
@@ -60,6 +65,7 @@ function Landing() {
         </div>
       </section>
       <ResumeModal isOpen={openResume} onClose={() => setOpenResume(false)} />
+      <IntroductionVideoModal isOpen={openIntroduction} onClose={() => setOpenIntroduction(false)} />
     </>
   )
 }
