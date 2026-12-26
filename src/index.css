@@ -160,3 +160,168 @@ main > section + section { border-top: 1px solid #e5e4dc; }
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* User-selectable dark theme. The light palette remains the default. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background: #111813;
+  color: #e7eee5;
+}
+
+html[data-theme="dark"] body {
+  background: #111813 !important;
+  color: #e7eee5 !important;
+}
+
+html[data-theme="dark"] ::selection {
+  background: #44563d;
+  color: #f4f7f1;
+}
+
+/* Page and major surfaces */
+html[data-theme="dark"] [class~="bg-[#f4f1e9]"] {
+  background-color: #111813 !important;
+}
+
+html[data-theme="dark"] [class~="bg-[#fffdf8]"],
+html[data-theme="dark"] [class~="bg-white/10"] {
+  background-color: #1b271f !important;
+}
+
+html[data-theme="dark"] [class~="bg-[#faf9f4]"] {
+  background-color: #151f18 !important;
+}
+
+html[data-theme="dark"] [class~="bg-[#edf0e8]"],
+html[data-theme="dark"] [class~="bg-white/5"] {
+  background-color: #29372c !important;
+}
+
+html[data-theme="dark"] [class~="bg-[#e7ecdf]"],
+html[data-theme="dark"] [class~="bg-[#e3e9dc]"],
+html[data-theme="dark"] [class~="bg-[#e4e9de]"] {
+  background-color: #30412f !important;
+}
+
+html[data-theme="dark"] [class~="bg-[#f0f0e9]"],
+html[data-theme="dark"] [class~="bg-[#f5f5ef]"],
+html[data-theme="dark"] [class~="bg-[#e8eadf]"] {
+  background-color: #222f26 !important;
+}
+
+html[data-theme="dark"] [class~="bg-[#657653]"],
+html[data-theme="dark"] [class~="bg-[#536644]"] {
+  background-color: #657e56 !important;
+}
+
+html[data-theme="dark"] [class~="bg-[#4f6043]"],
+html[data-theme="dark"] [class~="bg-[#405235]"] {
+  background-color: #4d6543 !important;
+}
+
+/* Keep custom-colored copy readable on dark surfaces. */
+html[data-theme="dark"] [class*="text-[#"] {
+  color: #d4dfd2 !important;
+}
+
+html[data-theme="dark"] [class~="text-[#657653]"],
+html[data-theme="dark"] [class~="text-[#536644]"],
+html[data-theme="dark"] [class~="text-[#596b4b]"],
+html[data-theme="dark"] [class~="text-[#526346]"],
+html[data-theme="dark"] [class~="text-[#46553f]"],
+html[data-theme="dark"] [class~="text-[#35472f]"] {
+  color: #b7cda8 !important;
+}
+
+html[data-theme="dark"] [class~="text-[#826d53]"],
+html[data-theme="dark"] [class~="text-[#8a765e]"],
+html[data-theme="dark"] [class~="text-[#a77857]"] {
+  color: #d6b18d !important;
+}
+
+html[data-theme="dark"] [class~="text-indigo-400"],
+html[data-theme="dark"] [class~="text-indigo-300"],
+html[data-theme="dark"] [class~="text-indigo-200"] {
+  color: #b7cda8 !important;
+}
+
+html[data-theme="dark"] [class~="text-gray-200"],
+html[data-theme="dark"] [class~="text-gray-300"],
+html[data-theme="dark"] [class~="text-gray-400"],
+html[data-theme="dark"] [class~="text-gray-500"] {
+  color: #c2cec1 !important;
+}
+
+/* Borders, separators and navigation */
+html[data-theme="dark"] [class*="border-[#"],
+html[data-theme="dark"] [class*="border-indigo-"],
+html[data-theme="dark"] [class*="border-white/"] {
+  border-color: #354338 !important;
+}
+
+html[data-theme="dark"] [class*="ring-[#"] {
+  --tw-ring-color: #52664b !important;
+}
+
+html[data-theme="dark"] main > section + section {
+  border-top-color: #29372d !important;
+}
+
+html[data-theme="dark"] nav [class~="bg-[#fffdf8]"],
+html[data-theme="dark"] nav [class~="bg-[#edf0e8]"] {
+  background-color: #1b271f !important;
+}
+
+html[data-theme="dark"] nav a[class*="text-[#"] {
+  color: #d4dfd2 !important;
+}
+
+html[data-theme="dark"] nav a[aria-current="location"] {
+  background-color: #30412f !important;
+  color: #e5f0dc !important;
+}
+
+html[data-theme="dark"] nav a:hover {
+  background-color: #29372c !important;
+}
+
+/* Forms and dialogs */
+html[data-theme="dark"] #contact input,
+html[data-theme="dark"] #contact textarea {
+  background: #151f18 !important;
+  color: #edf3eb !important;
+  border-color: #405044 !important;
+}
+
+html[data-theme="dark"] #contact input::placeholder,
+html[data-theme="dark"] #contact textarea::placeholder {
+  color: #9aaa9a !important;
+}
+
+html[data-theme="dark"] #contact input:focus,
+html[data-theme="dark"] #contact textarea:focus {
+  border-color: #81996f !important;
+}
+
+html[data-theme="dark"] [role="dialog"] {
+  background-color: #1b271f;
+  color: #e7eee5;
+}
+
+html[data-theme="dark"] #training [class*="border-[#0f172a]"] {
+  border-color: #111813 !important;
+}
+
+/* Subtle shadows suit the darker surfaces. */
+html[data-theme="dark"] [class*="shadow-"] {
+  --tw-shadow-color: rgb(0 0 0 / 0.28);
+}
+
+html[data-theme="dark"] a:focus-visible,
+html[data-theme="dark"] button:focus-visible,
+html[data-theme="dark"] input:focus-visible,
+html[data-theme="dark"] textarea:focus-visible,
+html[data-theme="dark"] select:focus-visible {
+  outline-color: #a9c294;
+}
