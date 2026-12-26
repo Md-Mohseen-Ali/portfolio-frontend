@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { motion as Motion } from "framer-motion"
-import { FiFileText, FiMenu, FiX } from "react-icons/fi"
+import { FiFileText, FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi"
 import ResumeModal from "../components/ResumeModal"
 
 const navItems = [
@@ -20,7 +20,22 @@ function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || "light")
   const lastScrollY = useRef(0)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.documentElement.style.colorScheme = theme
+
+    try {
+      window.localStorage.setItem("portfolio-theme", theme)
+    } catch {
+      // The theme still works for this session when browser storage is unavailable.
+    }
+
+    const themeColor = document.querySelector('meta[name="theme-color"]')
+    themeColor?.setAttribute("content", theme === "dark" ? "#111813" : "#f4f1e9")
+  }, [theme])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -121,6 +136,17 @@ function Navbar() {
           <ul className="hidden items-center gap-0.5 xl:flex">{renderNavItems()}</ul>
 
           <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setTheme(current => current === "dark" ? "light" : "dark")}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              aria-pressed={theme === "dark"}
+              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#cbd4c4] bg-[#edf0e8] text-[#344b37] transition-colors hover:border-[#a9b69d] hover:bg-[#e3e9dc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#536644]"
+            >
+              {theme === "dark" ? <FiSun size={19} aria-hidden="true" /> : <FiMoon size={19} aria-hidden="true" />}
+            </button>
+
             <Motion.button
               type="button"
               whileHover={{ y: -1 }}
